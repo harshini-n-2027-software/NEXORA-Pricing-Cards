@@ -1,0 +1,848 @@
+
+/* ================================
+   1. RESET & GLOBAL STYLES
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --background: #f5f4ef;
+    --dark: #20251f;
+    --muted: #777c72;
+    --accent: #c4ef72;
+    --border: #dedfd5;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--dark);
+}
+
+
+/* ================================
+   2. NAVIGATION
+================================ */
+
+.site-header {
+    padding: 0 8%;
+    border-bottom: 1px solid var(--border);
+    background: var(--background);
+}
+
+.navbar {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: #8aab40;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+    color: var(--dark);
+}
+
+.nav-cta {
+    background: var(--dark);
+    color: white;
+    padding: 12px 20px;
+    font-size: 12px;
+    border-radius: 3px;
+    transition: 0.3s ease;
+}
+
+.nav-cta:hover {
+    background: #4c5743;
+}
+
+.nav-cta span {
+    margin-left: 8px;
+}
+
+
+/* ================================
+   3. HERO SECTION
+================================ */
+
+.hero {
+    min-height: 590px;
+    padding: 115px 12% 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    background: var(--accent);
+    border-radius: 50%;
+    right: -180px;
+    top: 80px;
+    opacity: 0.24;
+    filter: blur(90px);
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 760px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #71814f;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -3px;
+    margin: 27px 0;
+}
+
+.hero h1 span {
+    color: #7e9950;
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.text-link {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--dark);
+}
+
+.text-link span {
+    margin-left: 12px;
+}
+
+.hero-aside {
+    position: relative;
+    z-index: 1;
+    width: 160px;
+    margin-bottom: 10px;
+}
+
+.aside-number {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.aside-line {
+    height: 1px;
+    background: var(--border);
+    margin: 15px 0;
+}
+
+.hero-aside p {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+
+/* ================================
+   4. PRICING SECTION
+================================ */
+
+.pricing-section {
+    padding: 105px 8%;
+    background: #eeeee7;
+}
+
+.section-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+}
+
+.section-intro h2,
+.faq-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 50px);
+    font-weight: 500;
+    letter-spacing: -1px;
+    margin-top: 13px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 7px;
+}
+
+
+/* ================================
+   5. BILLING TOGGLE
+================================ */
+
+.billing-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.billing-label {
+    font-size: 12px;
+    color: #96998f;
+    transition: 0.25s ease;
+}
+
+.billing-label.active {
+    color: var(--dark);
+    font-weight: 700;
+}
+
+.discount {
+    color: #668b29;
+    background: #e0edc6;
+    padding: 4px 7px;
+    border-radius: 2px;
+    font-size: 9px;
+    margin-left: 5px;
+}
+
+.billing-switch {
+    position: relative;
+    width: 43px;
+    height: 23px;
+}
+
+.billing-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch-track {
+    position: absolute;
+    inset: 0;
+    background: #c6c8bd;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.switch-track::before {
+    content: "";
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.billing-switch input:checked + .switch-track {
+    background: #819c4f;
+}
+
+.billing-switch input:checked + .switch-track::before {
+    transform: translateX(20px);
+}
+
+
+/* ================================
+   6. PRICING CARDS
+================================ */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.plan-card {
+    background: var(--white);
+    padding: 34px 30px;
+    position: relative;
+    border: 1px solid #e4e5dd;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(35, 42, 28, 0.08);
+}
+
+.featured-plan {
+    background: #252d23;
+    color: white;
+    border-color: #252d23;
+}
+
+.featured-label {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    background: var(--accent);
+    color: var(--dark);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 8px 12px;
+}
+
+.plan-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.featured-plan .plan-top {
+    border-color: #495344;
+}
+
+.plan-index {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #9ba18f;
+}
+
+.plan-category {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #858a7c;
+    font-weight: 700;
+}
+
+.plan-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 500;
+    margin-top: 28px;
+}
+
+.plan-description {
+    color: #858a7f;
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 65px;
+    margin-top: 8px;
+}
+
+.featured-plan .plan-description {
+    color: #b8c0ae;
+}
+
+.price-container {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-top: 35px;
+}
+
+.price {
+    display: flex;
+    align-items: flex-start;
+}
+
+.currency {
+    font-size: 17px;
+    margin-top: 8px;
+}
+
+.amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    line-height: 1;
+}
+
+.price-period {
+    font-size: 11px;
+    color: #96998f;
+}
+
+.featured-plan .price-period {
+    color: #b8c0ae;
+}
+
+.billing-note {
+    font-size: 10px;
+    color: #999d92;
+    margin-top: 8px;
+}
+
+.plan-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 27px;
+    padding: 14px 16px;
+    border: 1px solid #cfd1c7;
+    font-size: 11px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.plan-button:hover {
+    background: var(--dark);
+    color: white;
+    border-color: var(--dark);
+}
+
+.featured-button {
+    background: var(--accent);
+    color: var(--dark);
+    border-color: var(--accent);
+}
+
+.featured-button:hover {
+    background: #d6f69d;
+    color: var(--dark);
+    border-color: #d6f69d;
+}
+
+.plan-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 30px 0 23px;
+}
+
+.featured-plan .plan-divider {
+    background: #495344;
+}
+
+.included-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: #92978a;
+    margin-bottom: 19px;
+}
+
+.featured-plan .included-label {
+    color: #bdc7af;
+}
+
+.feature-list {
+    list-style: none;
+}
+
+.feature-list li {
+    font-size: 11px;
+    color: #72796d;
+    margin-bottom: 13px;
+}
+
+.featured-plan .feature-list li {
+    color: #d1d8c9;
+}
+
+.feature-list li::before {
+    content: "—";
+    margin-right: 10px;
+    color: #92a76c;
+}
+
+
+/* ================================
+   7. COMPARISON SECTION
+================================ */
+
+.comparison-section {
+    padding: 110px 8%;
+}
+
+.comparison-table-wrapper {
+    overflow-x: auto;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    margin-top: 30px;
+}
+
+.comparison-table th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #858b7e;
+    padding: 20px 15px;
+    border-bottom: 1px solid #cfd1c7;
+}
+
+.comparison-table td {
+    padding: 20px 15px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+    color: #656d60;
+}
+
+.comparison-table td:first-child {
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.comparison-table tbody tr:hover {
+    background: #eeeee7;
+}
+
+
+/* ================================
+   8. FAQ SECTION
+================================ */
+
+.faq-section {
+    background: #eeeee7;
+    padding: 110px 12%;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 80px;
+}
+
+.faq-heading h2 {
+    line-height: 1.2;
+}
+
+.faq-list details {
+    border-bottom: 1px solid #d0d2c8;
+    padding: 22px 0;
+}
+
+.faq-list summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-list summary::after {
+    content: "+";
+    font-size: 20px;
+    font-weight: 400;
+    transition: transform 0.25s;
+}
+
+.faq-list details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq-list details p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+    padding-top: 15px;
+}
+
+
+/* ================================
+   9. CLOSING SECTION
+================================ */
+
+.closing-section {
+    padding: 100px 20px;
+    text-align: center;
+    background: #252d23;
+    color: white;
+}
+
+.closing-section .eyebrow {
+    color: #c1d59e;
+}
+
+.closing-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 75px);
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 25px 0 35px;
+}
+
+.closing-section h2 span {
+    color: var(--accent);
+    font-style: italic;
+}
+
+.closing-button {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--dark);
+    padding: 14px 23px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.closing-button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.closing-button span {
+    margin-left: 15px;
+}
+
+
+/* ================================
+   10. FOOTER
+================================ */
+
+.site-footer {
+    padding: 45px 8% 20px;
+    background: var(--background);
+}
+
+.site-footer > p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    margin-top: 35px;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    color: #858b7e;
+    font-size: 10px;
+}
+
+.footer-bottom a {
+    transition: color 0.3s;
+}
+
+.footer-bottom a:hover {
+    color: var(--dark);
+}
+
+
+/* ================================
+   11. RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1000px) {
+
+    .pricing-section,
+    .comparison-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured-plan {
+        grid-column: span 2;
+    }
+
+    .hero {
+        padding-left: 8%;
+        padding-right: 8%;
+    }
+
+    .faq-section {
+        padding-left: 8%;
+        padding-right: 8%;
+        gap: 40px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .site-header {
+        padding: 0 5%;
+    }
+
+    .navbar {
+        height: auto;
+        min-height: 75px;
+        flex-wrap: wrap;
+        padding: 15px 0;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-cta {
+        padding: 10px 13px;
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 90px 7%;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-aside {
+        display: none;
+    }
+
+    .pricing-section,
+    .comparison-section {
+        padding: 75px 6%;
+    }
+
+    .section-intro {
+        display: block;
+    }
+
+    .section-description {
+        margin-top: 15px;
+    }
+
+    .section-intro h2,
+    .faq-heading h2 {
+        font-size: 36px;
+    }
+
+    .billing-controls {
+        justify-content: flex-start;
+        margin: 35px 0 25px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .featured-plan {
+        grid-column: auto;
+    }
+
+    .plan-card {
+        padding: 30px 24px;
+    }
+
+    .faq-section {
+        padding: 75px 7%;
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .closing-section {
+        padding: 80px 20px;
+    }
+
+    .closing-section h2 {
+        font-size: 49px;
+    }
+
+    .footer-bottom {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
